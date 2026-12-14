@@ -42,10 +42,13 @@ h1{margin:0;font-size:clamp(28px,7vw,34px);line-height:1.08;font-weight:800}
 .val{font-weight:500;overflow-wrap:anywhere}
 .val a{color:var(--ink);text-decoration:none}
 .cp{margin-left:auto;flex:none;border:1px solid var(--line);background:none;color:var(--blue);border-radius:10px;padding:0 12px;min-height:38px;font-size:13px;font-weight:600}
-.qr{display:flex;gap:18px;align-items:center;padding:18px 24px 24px;background:light-dark(#f4f7fa,#0b1724)}
-.qr #q{flex:none;width:132px;height:132px;background:#fff;padding:8px;border-radius:12px}
-.qr #q svg{width:100%;height:100%;display:block}
-.qr p{margin:0;font-size:14px;color:var(--mute)}
+.qr{display:grid;justify-items:center;gap:12px;padding:20px 24px 24px;background:light-dark(#f4f7fa,#0b1724);text-align:center}
+.qr #q{width:min(250px,100%);aspect-ratio:1;background:#fff;padding:0;border:0;border-radius:12px;cursor:zoom-in}
+.qr #q svg,.zoom #zq svg{width:100%;height:100%;display:block}
+.qr p{margin:0;font-size:14px;color:var(--mute);max-width:320px}
+.zoom{position:fixed;inset:0;z-index:9;background:#fff;display:none;place-items:center;align-content:center;gap:14px;padding:16px;border:0;width:100%;color:#0c1a2a;font-size:15px}
+.zoom.on{display:grid}
+.zoom #zq{width:min(92vw,80vh,560px);aspect-ratio:1}
 .qr b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .acts button{border:0;border-radius:14px;min-height:50px;font-weight:700;font-size:15px}
@@ -74,12 +77,13 @@ h1{margin:0;font-size:clamp(28px,7vw,34px);line-height:1.08;font-weight:800}
 <p class="unit" id="un">Khoa Công trình và Môi trường<br>Trường Đại học Giao thông Vận tải</p>
 </header>
 <div class="body" id="rows"></div>
-<div class="qr"><div id="q"></div><p><b id="qt">Quét để lưu danh bạ</b><span id="qd">Mở camera điện thoại và hướng vào mã QR để thêm liên hệ.</span></p></div>
+<div class="qr"><button id="q" aria-label="Phóng to mã QR"></button><p><b id="qt">Quét để lưu danh bạ</b><span id="qd">Mở camera điện thoại và hướng vào mã QR. Chạm vào mã để phóng to.</span></p></div>
 </article>
 
 <div class="acts"><button class="p1" id="share">Sao chép liên kết</button><button class="p2" id="vc">Sao chép vCard</button></div>
 <p class="foot" id="ft">Trường Đại học Giao thông Vận tải · utc.edu.vn</p>
 </main>
+<button class="zoom" id="zm" aria-label="Đóng"><div id="zq"></div><span id="zt">Chạm để đóng</span></button>
 <div class="toast" id="t" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -96,10 +100,10 @@ const C={
 };
 const T={
  vi:{brand:"Danh thiếp điện tử",nm:"TS. Đặng Minh Tân",rl:"Phó Trưởng Bộ môn Đường bộ – Sân bay",un:"Khoa Công trình và Môi trường<br>Trường Đại học Giao thông Vận tải",
-  phone:"Điện thoại",zalo:"Zalo",email:"Email",web:"Trang ứng dụng",fb:"Facebook Bộ môn",addr:"Địa chỉ",copy:"Chép",qt:"Quét để lưu danh bạ",qd:"Mở camera điện thoại và hướng vào mã QR để thêm liên hệ.",
+  phone:"Điện thoại",zalo:"Zalo",email:"Email",web:"Trang ứng dụng",fb:"Facebook Bộ môn",addr:"Địa chỉ",copy:"Chép",qt:"Quét để lưu danh bạ",qd:"Mã QR tiếng Việt. Mở camera điện thoại và hướng vào mã. Chạm vào mã để phóng to.",zt:"Chạm để đóng",
   share:"Sao chép liên kết",vc:"Sao chép vCard",ft:"Trường Đại học Giao thông Vận tải · utc.edu.vn",ok:"Đã sao chép",no:"Không sao chép được"},
  en:{brand:"Digital business card",nm:"Dr. Dang Minh Tan",rl:"Deputy Head, Department of Highway, Airport and Traffic Engineering",un:"Faculty of Civil and Environmental Engineering<br>University of Transport and Communications",
-  phone:"Phone",zalo:"Zalo",email:"Email",web:"Apps portal",fb:"Department Facebook",addr:"Address",copy:"Copy",qt:"Scan to save contact",qd:"Point your phone camera at the QR code to add this contact.",
+  phone:"Phone",zalo:"Zalo",email:"Email",web:"Apps portal",fb:"Department Facebook",addr:"Address",copy:"Copy",qt:"Scan to save contact",qd:"English QR code. Point your phone camera at it. Tap the code to enlarge.",zt:"Tap to close",
   share:"Copy link",vc:"Copy vCard",ft:"University of Transport and Communications · utc.edu.vn",ok:"Copied",no:"Could not copy"}
 };
 const I={
@@ -127,32 +131,39 @@ function rows(){
  ].filter(r=>r[1]);
  $("rows").innerHTML=list.map(([k,v,h])=>`<div class="row"><div class="ic">${I[k]}</div><div><div class="lb">${t[k]}</div><div class="val">${h?`<a href="${esc(h)}" target="_blank" rel="noopener">${esc(v)}</a>`:esc(v)}</div></div>${k!=="addr"?`<button class="cp" data-v="${esc(k==="web"?C.web:k==="fb"?C.fb:v.replace(/\s/g,""))}">${t.copy}</button>`:""}</div>`).join("");
 }
-function vcard(){
- const a=C.addr.vi;
- return ["BEGIN:VCARD","VERSION:3.0","N:Đặng;Minh Tân;;TS.;","FN:TS. Đặng Minh Tân",
-  "ORG:Trường Đại học Giao thông Vận tải;Bộ môn Đường bộ – Sân bay","TITLE:Phó Trưởng Bộ môn Đường bộ – Sân bay",
-  C.phone&&"TEL;TYPE=CELL:"+C.phone.replace(/\s/g,""),C.zalo&&"item1.TEL:"+C.zalo.replace(/\s/g,""),C.zalo&&"item1.X-ABLabel:Zalo",C.email&&"EMAIL;TYPE=WORK:"+C.email,
-  C.web&&"URL:"+C.web,C.fb&&"X-SOCIALPROFILE;TYPE=facebook:"+C.fb,"ADR;TYPE=WORK:;;"+a.replace(/,/g,"\\,")+";;;;Việt Nam","END:VCARD"].filter(Boolean).join("\r\n");
+const V={
+ vi:{n:"Đặng;Minh Tân;;TS.;",fn:"TS. Đặng Minh Tân",org:"Trường ĐH Giao thông Vận tải;Bộ môn Đường bộ – Sân bay",ti:"Phó Trưởng Bộ môn",adr:";;P.1006 nhà T15\\, Số 3 Cầu Giấy;Hà Nội;;;Việt Nam"},
+ en:{n:"Dang;Minh Tan;;Dr.;",fn:"Dr. Dang Minh Tan",org:"University of Transport and Communications;Dept. of Highway\\, Airport and Traffic Engineering",ti:"Deputy Head of Department",adr:";;Room 1006\\, T15\\, 3 Cau Giay St.;Ha Noi;;;Vietnam"}
+};
+function vcard(l=L){
+ const v=V[l];
+ return ["BEGIN:VCARD","VERSION:3.0","N:"+v.n,"FN:"+v.fn,
+  C.phone&&"TEL;TYPE=CELL:"+C.phone.replace(/\s/g,""),C.email&&"EMAIL:"+C.email,"END:VCARD"].filter(Boolean).join("\r\n");
+}
+function qrSvg(){
+ qrcode.stringToBytes=s=>Array.from(new TextEncoder().encode(s));
+ const q=qrcode(0,"M");q.addData(vcard(),"Byte");q.make();
+ return q.createSvgTag({cellSize:4,margin:4,scalable:true});
 }
 function qr(){
  if(!window.qrcode){$("q").textContent="QR";return}
- qrcode.stringToBytes=s=>Array.from(new TextEncoder().encode(s));
- const q=qrcode(0,"M");q.addData(vcard(),"Byte");q.make();
- $("q").innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});
+ const svg=qrSvg();$("q").innerHTML=svg;$("zq").innerHTML=svg;
 }
 function lang(l){
  L=l;const t=T[l];document.documentElement.lang=l;
- ["nm","rl","qt","qd","share","vc","ft"].forEach(k=>$(k).textContent=t[k]);
+ ["nm","rl","qt","qd","share","vc","ft","zt"].forEach(k=>$(k).textContent=t[k]);
  $("un").innerHTML=t.un;document.querySelector('[data-i=brand]').textContent=t.brand;
  $("vi").setAttribute("aria-pressed",l==="vi");$("en").setAttribute("aria-pressed",l==="en");
- rows();try{localStorage.setItem("enc-lang",l)}catch(e){}
+ rows();qr();try{localStorage.setItem("enc-lang",l)}catch(e){}
 }
 $("vi").onclick=()=>lang("vi");$("en").onclick=()=>lang("en");
 $("rows").addEventListener("click",e=>{const b=e.target.closest(".cp");if(b)copy(b.dataset.v)});
 $("share").onclick=()=>copy(location.href.split("#")[0]);
 $("vc").onclick=()=>copy(vcard());
 let s="vi";try{s=localStorage.getItem("enc-lang")||"vi"}catch(e){}
-lang(s==="en"?"en":"vi");qr();
+$("q").onclick=()=>$("zm").classList.add("on");$("zm").onclick=()=>$("zm").classList.remove("on");
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("zm").classList.remove("on")});
+lang(s==="en"?"en":"vi");
 }
 </script>
 </body>
