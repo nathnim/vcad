@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danh thiếp điện tử – TS. Đặng Minh Tân</title>
+<meta name="claude:search" content="Danh thiếp điện tử (e-namecard) của một giảng viên ngành đường bộ – sân bay. Người xem đọc chức danh, đơn vị, liên hệ, quét mã QR để lưu danh bạ và chuyển ngôn ngữ Việt – Anh. Thẻ trắng đặt trên nền xanh đậm có hình mặt đường và vạch kẻ đường băng.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0b4a8b,#06223f);--road:light-dark(#0a3d73,#041a31);--card:light-dark(#fff,#0f1d2c);--ink:light-dark(#0c1a2a,#e8eef5);--mute:light-dark(#566577,#9fb0c2);--line:light-dark(#e3e8ee,#1f3247);--acc:#f4c20d;--blue:light-dark(#0b4a8b,#7fb4f0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.scene{position:fixed;inset:0;z-index:0;pointer-events:none}
+.scene svg{width:100%;height:100%;display:block}
+main{position:relative;z-index:1;max-width:440px;margin:0 auto;padding:28px 16px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;color:#fff;margin-bottom:14px;font-size:14px}
+.lang{display:flex;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:#fff;padding:8px 14px;border-radius:999px;min-height:36px;font-weight:600;font-size:14px}
+.lang button[aria-pressed=true]{background:#fff;color:#0b4a8b}
+.card{background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.head{background:var(--road);color:#fff;padding:26px 24px 22px;position:relative}
+.head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,var(--acc) 0 34px,transparent 34px 54px)}
+.mono{width:72px;height:72px;border-radius:50%;background:var(--acc);color:#0a3d73;display:grid;place-items:center;font-weight:800;font-size:28px;margin-bottom:16px}
+h1{margin:0;font-size:clamp(28px,7vw,34px);line-height:1.08;font-weight:800}
+.role{margin:8px 0 0;font-weight:600;color:var(--acc);font-size:16px}
+.unit{margin:6px 0 0;font-size:15px;opacity:.9;line-height:1.45}
+.body{padding:8px 24px 20px}
+.row{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.ic{flex:none;width:38px;height:38px;border-radius:10px;background:light-dark(#eaf2fb,#16314f);display:grid;place-items:center;color:var(--blue)}
+.ic svg{width:20px;height:20px}
+.lb{font-size:13px;color:var(--mute)}
+.val{font-weight:500;overflow-wrap:anywhere}
+.val a{color:var(--ink);text-decoration:none}
+.cp{margin-left:auto;flex:none;border:1px solid var(--line);background:none;color:var(--blue);border-radius:10px;padding:0 12px;min-height:38px;font-size:13px;font-weight:600}
+.qr{display:flex;gap:18px;align-items:center;padding:18px 24px 24px;background:light-dark(#f4f7fa,#0b1724)}
+.qr #q{flex:none;width:132px;height:132px;background:#fff;padding:8px;border-radius:12px}
+.qr #q svg{width:100%;height:100%;display:block}
+.qr p{margin:0;font-size:14px;color:var(--mute)}
+.qr b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.acts button{border:0;border-radius:14px;min-height:50px;font-weight:700;font-size:15px}
+.p1{background:var(--acc);color:#0a3d73}
+.p2{background:rgba(255,255,255,.16);color:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#0c1a2a;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;transition:transform .25s;z-index:5}
+.toast.on{transform:translate(-50%,0)}
+.foot{color:rgba(255,255,255,.75);text-align:center;font-size:13px;margin-top:18px}
+</style>
+<div class="scene" aria-hidden="true">
+<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+<path d="M-40 820 C 120 600 40 420 220 300 S 420 120 460 -40" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="120"/>
+<path d="M-40 820 C 120 600 40 420 220 300 S 420 120 460 -40" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-dasharray="22 18"/>
+<g fill="rgba(255,255,255,.08)"><rect x="300" y="520" width="14" height="70"/><rect x="322" y="520" width="14" height="70"/><rect x="344" y="520" width="14" height="70"/><rect x="366" y="520" width="14" height="70"/></g>
+</svg>
+</div>
+<main>
+<div class="top"><span data-i="brand">Danh thiếp điện tử</span>
+<div class="lang" role="group" aria-label="Ngôn ngữ"><button id="vi" aria-pressed="true">VI</button><button id="en" aria-pressed="false">EN</button></div></div>
+
+<article class="card">
+<header class="head">
+<div class="mono">MT</div>
+<h1 id="nm">TS. Đặng Minh Tân</h1>
+<p class="role" id="rl">Phó Trưởng Bộ môn Đường bộ – Sân bay</p>
+<p class="unit" id="un">Khoa Công trình và Môi trường<br>Trường Đại học Giao thông Vận tải</p>
+</header>
+<div class="body" id="rows"></div>
+<div class="qr"><div id="q"></div><p><b id="qt">Quét để lưu danh bạ</b><span id="qd">Mở camera điện thoại và hướng vào mã QR để thêm liên hệ.</span></p></div>
+</article>
+
+<div class="acts"><button class="p1" id="share">Sao chép liên kết</button><button class="p2" id="vc">Sao chép vCard</button></div>
+<p class="foot" id="ft">Trường Đại học Giao thông Vận tải · utc.edu.vn</p>
+</main>
+<div class="toast" id="t" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+// ==== THÔNG TIN — sửa tại đây (để trống "" thì dòng đó tự ẩn) ====
+const C={
+  phone:"",            // ví dụ "0912 345 678"
+  email:"",            // ví dụ "tandm@utc.edu.vn"
+  web:"https://nathnim.github.io/home/",
+  fb:"https://www.facebook.com/Bomonduongbo",
+  addr:{vi:"Phòng 1006, nhà T15, Trường Đại học Giao thông Vận tải, Số 3 Cầu Giấy, phường Láng, Hà Nội",en:"Room 1006, T15, University of Transport and Communications, No. 3 Cau Giay St., Lang, Ha Noi, Vietnam"}
+};
+const T={
+ vi:{brand:"Danh thiếp điện tử",nm:"TS. Đặng Minh Tân",rl:"Phó Trưởng Bộ môn Đường bộ – Sân bay",un:"Khoa Công trình và Môi trường<br>Trường Đại học Giao thông Vận tải",
+  phone:"Điện thoại",email:"Email",web:"Trang ứng dụng",fb:"Facebook Bộ môn",addr:"Địa chỉ",copy:"Chép",qt:"Quét để lưu danh bạ",qd:"Mở camera điện thoại và hướng vào mã QR để thêm liên hệ.",
+  share:"Sao chép liên kết",vc:"Sao chép vCard",ft:"Trường Đại học Giao thông Vận tải · utc.edu.vn",ok:"Đã sao chép",no:"Không sao chép được"},
+ en:{brand:"Digital business card",nm:"Dr. Dang Minh Tan",rl:"Deputy Head, Department of Highway, Airport and Traffic Engineering",un:"Faculty of Civil and Environmental Engineering<br>University of Transport and Communications",
+  phone:"Phone",email:"Email",web:"Apps portal",fb:"Department Facebook",addr:"Address",copy:"Copy",qt:"Scan to save contact",qd:"Point your phone camera at the QR code to add this contact.",
+  share:"Copy link",vc:"Copy vCard",ft:"University of Transport and Communications · utc.edu.vn",ok:"Copied",no:"Could not copy"}
+};
+const I={
+ phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
+ email:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>',
+ web:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>',
+ fb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>',
+ addr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>'
+};
+let L="vi";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast=m=>{const t=$("t");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),1600)};
+const copy=async s=>{try{await navigator.clipboard.writeText(s);toast(T[L].ok)}catch(e){toast(T[L].no)}};
+
+function rows(){
+ const t=T[L],list=[
+  ["phone",C.phone,"tel:"+C.phone.replace(/\s/g,"")],
+  ["email",C.email,"mailto:"+C.email],
+  ["web",C.web.replace(/^https?:\/\//,""),C.web],
+  ["fb",C.fb.replace(/^https?:\/\/(www\.)?/,""),C.fb],
+  ["addr",C.addr[L],""]
+ ].filter(r=>r[1]);
+ $("rows").innerHTML=list.map(([k,v,h])=>`<div class="row"><div class="ic">${I[k]}</div><div><div class="lb">${t[k]}</div><div class="val">${h?`<a href="${esc(h)}" target="_blank" rel="noopener">${esc(v)}</a>`:esc(v)}</div></div>${k!=="addr"?`<button class="cp" data-v="${esc(k==="web"?C.web:k==="fb"?C.fb:v)}">${t.copy}</button>`:""}</div>`).join("");
+}
+function vcard(){
+ const a=C.addr.vi;
+ return ["BEGIN:VCARD","VERSION:3.0","N:Đặng;Minh Tân;;TS.;","FN:TS. Đặng Minh Tân",
+  "ORG:Trường Đại học Giao thông Vận tải;Bộ môn Đường bộ – Sân bay","TITLE:Phó Trưởng Bộ môn Đường bộ – Sân bay",
+  C.phone&&"TEL;TYPE=CELL:"+C.phone.replace(/\s/g,""),C.email&&"EMAIL;TYPE=WORK:"+C.email,
+  C.web&&"URL:"+C.web,C.fb&&"X-SOCIALPROFILE;TYPE=facebook:"+C.fb,"ADR;TYPE=WORK:;;"+a.replace(/,/g,"\\,")+";;;;Việt Nam","END:VCARD"].filter(Boolean).join("\r\n");
+}
+function qr(){
+ if(!window.qrcode){$("q").textContent="QR";return}
+ qrcode.stringToBytes=s=>Array.from(new TextEncoder().encode(s));
+ const q=qrcode(0,"M");q.addData(vcard(),"Byte");q.make();
+ $("q").innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});
+}
+function lang(l){
+ L=l;const t=T[l];document.documentElement.lang=l;
+ ["nm","rl","qt","qd","share","vc","ft"].forEach(k=>$(k).textContent=t[k]);
+ $("un").innerHTML=t.un;document.querySelector('[data-i=brand]').textContent=t.brand;
+ $("vi").setAttribute("aria-pressed",l==="vi");$("en").setAttribute("aria-pressed",l==="en");
+ rows();try{localStorage.setItem("enc-lang",l)}catch(e){}
+}
+$("vi").onclick=()=>lang("vi");$("en").onclick=()=>lang("en");
+$("rows").addEventListener("click",e=>{const b=e.target.closest(".cp");if(b)copy(b.dataset.v)});
+$("share").onclick=()=>copy(location.href.split("#")[0]);
+$("vc").onclick=()=>copy(vcard());
+let s="vi";try{s=localStorage.getItem("enc-lang")||"vi"}catch(e){}
+lang(s==="en"?"en":"vi");qr();
+}
+</script>
+</body>
+</html>
